@@ -1,0 +1,295 @@
+/* NetRescue: styles that mirror the PowerPoint deck.
+   Palette read from the .pptx: sky C0E5FF, navy 224C8D, blue 6DB5E7, tint E6F4FF, ink 1E2A4A.
+   Everything inside .stage is sized in "u" (1u = 1% of the slide width) so each slide scales like a slide. */
+:root{
+  --sky:#C0E5FF; --navy:#224C8D; --blue:#6DB5E7; --blue-t:#3F8FD0; --tint:#E6F4FF; --ink:#1E2A4A; --red:#C93C3C;
+  --f:Arial,"Helvetica Neue",Helvetica,sans-serif; --m:"Courier New",Courier,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--sky)}
+body{font-family:var(--f);color:var(--ink);background:var(--sky);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+
+/* ---------- slide frame ---------- */
+.slide{min-height:100svh;display:grid;place-items:center;padding:3.6rem 1rem 3.6rem;scroll-snap-align:start}
+.frame{width:min(100%,calc((100svh - 7.4rem) * 16 / 9));aspect-ratio:16/9;container-type:inline-size}
+.stage{--u:1cqw;position:relative;width:100%;height:100%;font-size:var(--u);line-height:1.4}
+
+/* decoration */
+.snow{position:absolute;z-index:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3V97M3 50H97M17 17L83 83M83 17L17 83' stroke='white' stroke-width='13' stroke-linecap='butt' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* the cloud panel: white block with scalloped top and bottom edges */
+.cloud{position:absolute;z-index:1;inset:3.9em 3em 3.9em 3em;background:#fff;border-radius:3.4em;padding:2.8em 3.6em 2.4em;display:flex;flex-direction:column}
+.cloud::before,.cloud::after{content:"";position:absolute;left:3.4em;right:3.4em;height:2.6em;pointer-events:none;
+  background:
+    radial-gradient(circle 2.6em at 50% 100%,#fff 99%,transparent 100%) 0 0/6.6em 100% repeat-x,
+    radial-gradient(circle 2em at 50% 100%,#fff 99%,transparent 100%) 3.3em 0/6.6em 100% repeat-x}
+.cloud::before{top:-2.5em}
+.cloud::after{bottom:-2.5em;transform:scaleY(-1)}
+
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:2em;min-height:7.2em;margin-bottom:1.2em}
+.hd h2{font-size:2.05em;line-height:1.2;font-weight:700;text-transform:uppercase;color:var(--navy);max-width:63%;padding-top:.3em;letter-spacing:.005em}
+.ico{height:7.8em;width:auto;margin:-1.2em -.4em 0 0;flex:none}
+.bd{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}
+.bd>*{min-height:0}
+
+/* ---------- shared pieces ---------- */
+.card{background:var(--tint);border:.15em solid var(--blue);border-radius:1.2em;padding:1.4em 1.8em;text-align:left}
+.card h3{font-size:1.75em;line-height:1.2;color:var(--navy);margin-bottom:.4em}
+.card p{font-size:1.45em;line-height:1.45}
+.card.big{display:flex;flex-direction:column;justify-content:center;gap:.3em}
+.card.big b{font-size:3.5em;line-height:1.05;color:var(--navy);font-weight:700;letter-spacing:-.01em}
+.card.big span{font-size:1.45em;line-height:1.3}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:2em}
+.bul{list-style:none;display:grid;gap:1.15em;align-content:start}
+.bul li{position:relative;padding-left:1.3em;font-size:1.62em;line-height:1.42}
+.bul li::before{content:"";position:absolute;left:.1em;top:.55em;width:.38em;height:.38em;border-radius:50%;background:var(--blue)}
+.bul b{color:var(--navy)}
+.bul.sm li{font-size:1.4em}
+.foot{font-size:1.6em;font-weight:700;color:var(--navy);text-align:center}
+.note{font-size:1.4em;line-height:1.45;color:var(--navy)}
+
+.fig{background:#fff;border:.15em solid var(--blue);border-radius:1.2em;padding:1em 1em .8em;display:flex;flex-direction:column;min-height:0;min-width:0}
+.fig-img{flex:1;min-height:0;display:grid;place-items:center}
+.fig-img{position:relative}
+.fig img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.fig figcaption{font-size:1.15em;text-align:center;color:var(--navy);margin-top:.6em}
+
+.kv{display:grid;grid-template-columns:max-content 1fr;column-gap:1.8em;row-gap:2em;align-content:center;align-items:center}
+.kv>div{display:contents}
+.kv b{font-size:3.8em;line-height:1;color:var(--navy);font-weight:700;white-space:nowrap}
+.kv span{font-size:1.45em;line-height:1.4}
+
+/* ---------- slide 1 and 16 ---------- */
+.title .cloud{padding:0 5em}
+.title .c1{inset:5.4em auto auto 2.6em;width:50.4em;height:25.5em;justify-content:center}
+.title .c2{inset:auto auto 4em 2.6em;width:50.4em;height:15em;justify-content:center;gap:.9em}
+.title h1{font-size:5.3em;line-height:1;font-weight:700;text-transform:uppercase;color:var(--navy);letter-spacing:-.005em}
+.title .sub{font-size:2.15em;line-height:1.32;font-weight:700;color:var(--blue-t);margin-top:.5em;max-width:19em}
+.title .course{font-size:1.4em;font-weight:700;text-transform:uppercase;color:var(--navy)}
+.title .names{font-size:1.3em;line-height:1.55}
+.tico{position:absolute;z-index:1;height:auto}
+.title.end .c3{inset:5.4em auto 5.4em 2.6em;width:50.4em;justify-content:center;gap:.6em}
+.title .thanks{font-size:4.6em;line-height:1;font-weight:700;text-transform:uppercase;color:var(--navy)}
+.title .q{font-size:2em;font-weight:700;text-transform:uppercase;color:var(--blue-t);margin-bottom:1.1em}
+
+/* ---------- slide 2 ---------- */
+.glance{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2em}
+.glance .card.big{padding-left:2.4em}
+.glance .card.big b{font-size:3.9em}
+
+/* ---------- slide 3 ---------- */
+.problem{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:2em}
+.problem .card{padding:1.8em 2em}
+.problem .card p{font-size:1.4em}
+.banner{grid-column:1/-1;background:var(--navy);color:#fff;border-radius:1.2em;font-size:2em;font-weight:700;line-height:1.35;display:grid;place-items:center;text-align:center;padding:1em 4em}
+
+/* ---------- slide 4 ---------- */
+.loopwrap{display:grid;grid-template-rows:auto auto;align-content:center;gap:3em}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4em}
+.step{cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;border-radius:1.2em;transition:border-color .25s,background .25s,transform .25s;padding:1.6em 1.3em}
+.step .dot{display:grid;place-items:center;width:2.6em;height:2.6em;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:1.3em;margin-bottom:.8em}
+.step h3{font-size:1.8em}
+.step p{font-size:1.35em}
+.step.on{background:#fff;border-color:var(--navy);transform:translateY(-.4em);box-shadow:0 .5em 0 #6DB5E755}
+
+/* ---------- slide 5 ---------- */
+.network{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:minmax(0,1fr);gap:3em;align-items:center}
+.network .fig{height:100%;max-height:100%}
+.network .kv{row-gap:2.6em}
+.network .kv b{font-size:4.2em;text-align:left}
+.network .kv span{font-size:1.45em}
+
+/* ---------- slide 6 ---------- */
+.probing{display:grid;grid-template-rows:auto auto;align-content:center;gap:3.2em}
+.probing .card.big{padding:1.4em 1.8em}
+.probing .card.big b{font-size:4.4em}
+.probing .card.big span{font-size:1.6em}
+
+/* ---------- slide 7 ---------- */
+.costrow{display:grid;grid-template-columns:1.35fr 1fr;gap:3em}
+.costrow>.bul{padding-top:.8em}
+.costcol{display:grid;grid-template-rows:auto 1fr;gap:1.6em;min-height:0}
+.formula{font-family:var(--m);font-size:1.5em;line-height:1.55;white-space:pre-wrap;padding:1.2em 1.6em}
+.formula i{font-style:normal;font-weight:700;color:var(--navy)}
+.tool{display:grid;grid-template-columns:1.25fr 1fr;gap:2em;align-items:center;padding:1.2em 1.6em}
+.sl{display:grid;grid-template-columns:5.6em 1fr 4.4em;gap:.7em;align-items:center;font-size:1.3em;margin:.4em 0}
+.sl em{font-style:normal;font-family:var(--m);font-size:.95em;text-align:right}
+input[type=range]{accent-color:var(--navy);width:100%}
+.cost-total{display:flex;align-items:baseline;gap:.6em}
+.cost-total b{font-size:3em;line-height:1;color:var(--navy)}
+.cost-total span{font-size:1.2em}
+.split{display:flex;height:.9em;border-radius:99px;overflow:hidden;background:#fff;margin-top:.7em;border:.12em solid var(--blue)}
+.split i{transition:width .25s}
+.s0{background:var(--navy)}.s1{background:var(--blue)}.s2{background:#B8DBF5}
+.legend{display:flex;gap:.2em 1.1em;flex-wrap:wrap;font-size:1.1em;margin-top:.7em}
+.legend i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.35em;border:.1em solid var(--navy)}
+
+/* ---------- slide 8, 9, 10, 12, 14 ---------- */
+.split2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:3em;align-items:center}
+.split2.pic-r{grid-template-columns:1fr 1.15fr}
+.split2>.bul{align-self:center}
+.split2>.fig{height:100%;max-height:100%}
+.split2>.fig.tall{justify-self:stretch}
+table{border-collapse:separate;border-spacing:0;width:100%;border:.15em solid var(--blue);border-radius:1em;overflow:hidden;background:#fff;font-size:1.5em}
+th,td{text-align:left;padding:.85em 1.1em;line-height:1.3}
+th{background:var(--navy);color:#fff;font-weight:700}
+td{border-top:.1em solid #cfe5f7}
+tbody tr:nth-child(odd) td{background:var(--tint)}
+td:first-child{font-family:var(--m);font-size:.95em}
+tr.hl td{background:var(--blue)!important;font-weight:700;color:var(--ink)}
+.results .shifts{display:grid;gap:2.4em;align-content:center}
+.shift b{display:block;font-size:4.3em;line-height:1.05;color:var(--navy);font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.shift b i{font-style:normal}
+.shift span{font-size:1.5em}
+
+/* ---------- slide 11 ---------- */
+.exper{display:grid;grid-template-rows:auto auto auto;gap:2.6em;align-content:center}
+.timeline{display:flex;gap:1em;font-size:1.5em;font-weight:700;text-align:center}
+.timeline i{font-style:normal;color:var(--navy);padding:.7em 0;border-radius:99px;border:.12em solid var(--blue);background:var(--tint)}
+.timeline i.f{background:var(--navy);border-color:var(--navy);color:#fff}
+.exper .foot{font-weight:400;font-size:1.45em;color:var(--ink)}
+
+/* ---------- slide 13: live demo ---------- */
+.demo{display:grid;grid-template-columns:1.6fr 1fr;gap:2.6em;align-items:stretch}
+.demo-map{display:grid;place-items:center;padding:1em}
+.demo-map svg{width:100%;height:100%;max-height:30em;display:block}
+.edge{stroke:#A9CFEE;stroke-width:2.5;transition:stroke .3s}
+.edge.act{stroke:var(--navy);stroke-width:4.5}
+.edge.dn{stroke:var(--red);stroke-dasharray:6 7;stroke-width:3}
+.pkt{fill:#fff;stroke:var(--blue);stroke-width:3}
+.node{fill:#fff;stroke:var(--navy);stroke-width:2.5}
+.nid{font:700 12px var(--f);fill:var(--navy);text-anchor:middle}
+.nlab{font:400 14px var(--f);fill:var(--ink);text-anchor:middle}
+.xmark{fill:var(--red)}.xt{fill:#fff;font:700 17px var(--f);text-anchor:middle}
+.demo-side{display:flex;flex-direction:column;justify-content:center;gap:1.6em}
+.seg{display:inline-flex;align-self:flex-start;background:var(--tint);border:.15em solid var(--blue);border-radius:99px;padding:.25em}
+.seg button{font-weight:700;font-size:1.3em;border:0;background:none;color:var(--navy);padding:.45em 1.2em;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.seg button.on{background:var(--navy);color:#fff}
+.readout b{display:block;font-size:5.6em;line-height:1;color:var(--navy);font-weight:700}
+.readout span{display:block;font-size:1.4em;line-height:1.35;margin-top:.2em;max-width:16em}
+.readout.bad b{color:var(--red)}
+.route{font-size:1.35em;line-height:1.5}
+.route b{display:block;color:var(--navy);font-size:1em;margin-bottom:.15em}
+.btn{align-self:flex-start;font-weight:700;font-size:1.45em;background:var(--navy);color:#fff;border:0;border-radius:99px;padding:.7em 1.6em;cursor:pointer;transition:background .2s,transform .15s}
+.btn:hover{background:#17376a}
+.btn:active{transform:translateY(1px)}
+
+/* ---------- slide 15 ---------- */
+.tall3{align-items:stretch}
+.tall3 .card{padding:1.8em 1.9em}
+.tall3 .card h3{margin-bottom:.8em;font-size:2em}
+
+/* ---------- chrome ---------- */
+.bar{position:fixed;left:0;top:0;right:0;height:4px;background:var(--navy);transform-origin:0 50%;z-index:30}
+.ctl{position:fixed;left:50%;bottom:.7rem;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:.4rem;background:#fff;border:2px solid var(--blue);border-radius:99px;padding:.2rem .35rem;color:var(--navy);font-weight:700;font-size:.95rem}
+.ctl span{min-width:4.6rem;text-align:center;font-variant-numeric:tabular-nums}
+.ctl button{display:grid;place-items:center;width:2.2rem;height:2.2rem;border:0;border-radius:50%;background:var(--tint);cursor:pointer;font-size:1.1rem;color:var(--navy);transition:background .2s}
+.ctl button:hover:not(:disabled){background:var(--blue);color:#fff}
+.ctl button:disabled{opacity:.35;cursor:default}
+.dots{position:fixed;right:.55rem;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:.1rem}
+.dots button{width:1.1rem;height:1.1rem;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#fff;border:2px solid var(--navy);transition:transform .2s,background .2s}
+.dots button.on::before{background:var(--navy);transform:scale(1.35)}
+.dots button:hover::before{background:var(--blue)}
+
+/* ---------- small screens: slides become stacked cards ---------- */
+@media (max-width:860px){
+  html{scroll-snap-type:none}
+  .slide{min-height:0;padding:.5rem .6rem .5rem;display:block}
+  .slide:first-of-type{padding-top:3.4rem}
+  .topnav nav{justify-content:flex-start}
+  .slide:last-of-type{padding-bottom:4.2rem}
+  .frame{width:100%;aspect-ratio:auto;container-type:normal}
+  .stage{--u:min(3.3vw,13.5px);height:auto;padding:3.6em 0}
+  .cloud{position:relative;inset:auto;padding:2.2em 1.8em 2em;border-radius:2.4em}
+  .hd{min-height:0;margin-bottom:1em}
+  .hd h2{max-width:none;font-size:2em}
+  .ico{height:5em;margin:-.4em 0 0 0}
+  .dots{display:none}
+  .fig-img{display:block}
+  .fig img{position:static;height:auto}
+  .trio,.glance,.problem,.steps,.network,.costrow,.split2,.split2.pic-r,.demo,.tool{grid-template-columns:1fr}
+  .bd{grid-template-rows:none}
+  .split2,.network{grid-template-rows:none}
+  .glance{grid-template-rows:none;gap:1.2em}
+  .kv{grid-template-columns:max-content 1fr}
+  .problem{grid-template-rows:none}
+  .banner{padding:1em 1.2em;font-size:1.6em}
+  .loopwrap{grid-template-rows:none;gap:1.4em}
+  .steps{gap:1em}
+  .step.on{transform:none}
+  .network .fig,.split2>.fig{max-height:none;height:auto}
+  .split2>.bul,.costrow>.bul{padding-top:0}
+  .demo-map svg{max-height:none}
+  .card.big b{font-size:2.9em}
+  .glance .card.big b,.probing .card.big b{font-size:2.9em}
+  .shift b{font-size:3.4em}
+  .probing{gap:1.6em}
+  .exper{gap:1.4em}
+  .timeline{font-size:1em}
+  /* title + closing slides */
+  .title{padding:2.4em 0 0}
+  .title .cloud,.title .c1,.title .c2,.title.end .c3{position:relative;inset:auto;width:auto;height:auto;padding:2.4em 1.8em;margin-bottom:3.4em}
+  .title h1{font-size:3.4em}
+  .title .sub{font-size:1.5em}
+  .title .thanks{font-size:3.2em}
+  .tico{position:relative!important;left:auto!important;top:auto!important;display:inline-block;width:23%!important;margin:0 1% 1em}
+  .stage.title{text-align:center}
+  .stage.title .cloud{text-align:left}
+}
+
+/* ---------- top navigation with section names ---------- */
+.topnav{position:fixed;left:0;right:0;top:.5rem;z-index:31;display:flex;justify-content:center;padding:0 .6rem;pointer-events:none}
+.topnav nav{pointer-events:auto;display:flex;gap:.15rem;align-items:center;background:#fff;border:2px solid var(--blue);border-radius:99px;padding:.22rem .3rem;max-width:100%;overflow-x:auto;scrollbar-width:none;animation:navIn .8s cubic-bezier(.2,.8,.2,1) backwards}
+.topnav nav::-webkit-scrollbar{display:none}
+.topnav button{border:0;background:none;white-space:nowrap;cursor:pointer;font-weight:700;font-size:.85rem;color:var(--navy);padding:.42rem .8rem;border-radius:99px;transition:background .25s,color .25s}
+.topnav button:hover{background:var(--tint)}
+.topnav button.cur{background:var(--navy);color:#fff}
+.topnav .brand{font-size:.95rem;text-transform:uppercase;letter-spacing:.02em;margin-right:.3rem}
+@keyframes navIn{from{opacity:0;transform:translateY(-120%)}}
+
+/* ---------- motion: slide transitions + staggered content ---------- */
+.cloud{transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.slide:not(.on) .cloud{opacity:0;transform:translateY(9%) scale(.93)}
+.title .c2{transition-delay:.15s}
+.title.end .c3{transition-delay:0s}
+@keyframes pop{from{opacity:0;transform:translateY(1.8em) scale(.95)}}
+@keyframes fromL{from{opacity:0;transform:translateX(-2.4em)}}
+@keyframes fromR{from{opacity:0;transform:translateX(2.4em) scale(.96)}}
+@keyframes iconIn{from{opacity:0;transform:scale(.4) rotate(-14deg)}}
+@keyframes float{50%{transform:translateY(-.9em) rotate(1.5deg)}}
+@keyframes twirl{to{transform:rotate(360deg)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes drop{from{opacity:0;transform:translateY(-1em) scale(.7)}}
+.snow{animation:twirl 22s linear infinite}
+.snow:nth-of-type(even){animation-duration:30s;animation-direction:reverse}
+.slide:not(.on) :is(.card,.banner,.fig,table,.shift,.kv b,.kv span,.seg,.btn,.readout,.route,.foot,.note,.timeline i,.demo-map,.bul li,.hd h2,.ico,.tico,.title h1,.title .sub,.title .course,.title .names,.title .thanks,.title .q){opacity:0}
+.slide.on :is(.card,.banner,.table,.shift,.seg,.btn,.readout,.route,.foot,.note,.demo-map,.kv b,.kv span){animation:pop .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.45s + var(--d,0s))}
+.slide.on .fig,.slide.on table{animation:fromR .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:.6s}
+.slide.on .bul li{animation:fromL .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.5s + var(--d,0s))}
+.slide.on .hd h2{animation:fromL .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:.3s}
+.slide.on .ico{animation:iconIn .9s cubic-bezier(.3,1.4,.5,1) .4s backwards,float 5s ease-in-out 1.4s infinite}
+.slide.on .tico{animation:iconIn 1s cubic-bezier(.3,1.4,.5,1) backwards,float 6s ease-in-out 1.6s infinite;animation-delay:calc(.4s + var(--d,0s)),calc(1.6s + var(--d,0s))}
+.slide.on .title h1,.slide.on .thanks{animation:fromL .9s cubic-bezier(.2,.8,.2,1) .5s backwards}
+.slide.on .title .sub,.slide.on .title .q{animation:fromL .9s cubic-bezier(.2,.8,.2,1) .7s backwards}
+.slide.on .title .course{animation:fromL .8s cubic-bezier(.2,.8,.2,1) .8s backwards}
+.slide.on .title .names{animation:fromL .8s cubic-bezier(.2,.8,.2,1) .95s backwards}
+.slide.on tbody tr{animation:fromL .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.9s + var(--d,0s))}
+.slide.on .timeline i{animation:drop .7s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(1.2s + var(--d,0s))}
+.slide.on .timeline i.f{animation-name:grow;transform-origin:left}
+.slide.on .step .dot{animation:pop .6s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(.8s + var(--d,0s))}
+.slide.on .pkt{animation:none}
+:is(.card,.bul li,.kv b,.kv span,.shift,.timeline i,tbody tr,.tico,.step):nth-child(1){--d:0s}
+:is(.card,.bul li,.kv b,.kv span,.shift,.timeline i,tbody tr,.tico,.step):nth-child(2){--d:.14s}
+:is(.card,.bul li,.kv b,.kv span,.shift,.timeline i,tbody tr,.tico,.step):nth-child(3){--d:.28s}
+:is(.card,.bul li,.kv b,.kv span,.shift,.timeline i,tbody tr,.tico,.step):nth-child(4){--d:.42s}
+:is(.card,.bul li,.kv b,.kv span,.shift,.timeline i,tbody tr,.tico,.step):nth-child(5){--d:.56s}
+:is(.card,.bul li,.kv b,.kv span,.shift,.timeline i,tbody tr,.tico,.step):nth-child(6){--d:.7s}
+.glance .card:nth-child(2){--d:.14s}
+.step.on .dot{transform:scale(1.12)}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-.3em);box-shadow:0 .6em 0 #6DB5E744}
+@media (prefers-reduced-motion:reduce){.slide :is(.card,.banner,.fig,table,.shift,.kv b,.kv span,.seg,.btn,.readout,.route,.foot,.note,.timeline i,.demo-map,.bul li,.hd h2,.ico,.tico,.title h1,.title .sub,.title .course,.title .names,.title .thanks,.title .q,.cloud){opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
